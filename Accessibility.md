@@ -1,6 +1,6 @@
 ---
 title: Accessibility
-last_reviewed: 2026-12-08
+last_reviewed: 2026-12-18
 ---
 
 # Accessibility
@@ -24,6 +24,12 @@ The source and styles do these things:
 - The Speak button's name stays Speak. Listening is exposed with `aria-pressed`.
 - `prefers-reduced-motion` turns off CSS animation. The avatar, if you turn it on, holds still poses instead of moving. The README says nothing flashes.
 - The in-page text says every voice action has a typed equivalent.
+
+## First-run question
+
+On the first visit with no saved choice, a modal dialog asks "Do you use a screen reader?". It is labelled and described, focus moves into it and returns after it closes, and the page behind it cannot take focus. The question is announced through the live region, not by Miku's voice. The buttons are "Yes, I use a screen reader", "No, I don't use a screen reader", and "Decide later". Decide later does the same as Escape: nothing is saved and the question comes back next launch. A page address ending in `?screenreader=1` skips the question and starts with the screen reader setting on, unless a choice is already saved.
+
+This is tested automatically. A walkthrough with real Orca, TalkBack, VoiceOver, or braille is Not yet verified.
 
 ## Screen readers
 
@@ -51,7 +57,7 @@ NVDA is named in the README and in `CONTRIBUTING.md` as a screen reader you can 
 
 TalkBack is the Android example. The README and the v0.1.0-beta release notes say the APK has not been tested on a phone or with TalkBack. Not yet verified.
 
-The v0.1.0-beta APK does not speak replies itself, because that build predates Android text-to-speech. Captions are still in the live region. Current source, including the v0.1.1-beta tag, speaks through Android's on-device text-to-speech at the saved speed. The end-to-end test checks that path with a fake Android bridge, not on a phone. No v0.1.1-beta APK was on the release page when this page was written.
+The v0.1.0-beta APK does not speak replies itself, because that build predates Android text-to-speech. Captions are still in the live region. Current source, including the v0.2.0-alpha release, speaks through Android's on-device text-to-speech at the saved speed. The end-to-end test checks that path with a fake Android bridge, not on a phone. The v0.2.0-alpha APK is on the release page. It has not been tried on a phone.
 
 ### VoiceOver
 
@@ -63,7 +69,7 @@ The app does not talk to a braille display directly. The code comment says a bra
 
 A test with a real braille display is Not yet verified. The changelog calls the missing announcement "BUG-01" and says the current source sends the reply anyway.
 
-One sentence in the README feature list still says replies are announced to screen readers only when Miku's voice is not speaking. The setting help, the later README paragraph, the changelog, and `app/js/app.js` say the reply is announced once even when the voice is on.
+One sentence in the README feature list still says replies are announced to screen readers only when Miku's voice is not speaking. The setting help, the later README paragraph, the changelog, and `app/js/app.js` say the reply is announced once even when the voice is on. The code is the one to trust.
 
 ## Keyboard
 
@@ -82,6 +88,12 @@ These shortcuts are in the page and in `app/js/app.js`. Alt+Shift+T is checked b
 
 The speaking-speed slider can be changed from the keyboard. The end-to-end test moves it with the Right arrow and checks that the shown speed becomes "1.3 times" after three steps from the default.
 
+## Home Assistant and local AI messages
+
+When Home Assistant or the local AI on the CyberPower PC is on, every result and error is written in the captions and sent once to the screen reader and braille display. Waiting, asleep, slow, and fallback states for the CyberPower PC are announced once each, not repeated. If the CyberPower PC cannot answer, Miku says why and answers on this device. In screen reader mode, Miku's voice and the Piper voice stay silent. Typing always works. See [[Local-AI-and-Home-Assistant|Local AI and Home Assistant]].
+
+These messages are tested automatically against mock servers. They are Not yet verified with a real screen reader, braille display, Home Assistant, or CyberPower PC.
+
 ## Reduced motion and the avatar
 
 The avatar checkbox is off unless you turn it on. The stage is `aria-hidden`. Its state is also written as plain text, such as "Avatar: resting.", "Avatar: listening.", "Avatar: thinking.", and "Avatar: talking." That text is not a live region.
@@ -90,10 +102,8 @@ With reduced motion, the end-to-end test checks that the avatar can stay on, tha
 
 ## Automated checks
 
-`npm test` runs html-validate, unit tests, an end-to-end script, and pa11y. The end-to-end script runs axe-core for WCAG 2.2 AA and best practice, and it fails if the page requests another origin. pa11y runs HTML_CodeSniffer and axe at WCAG2AA on the main page, the privacy page, and the status page.
+`npm test` runs html-validate, unit tests, end-to-end scripts, and pa11y. The end-to-end scripts run axe-core for WCAG 2.2 AA and best practice, and fail if the page requests another origin. They include a mock Home Assistant and a mock Ollama server. pa11y runs HTML_CodeSniffer and axe at WCAG2AA on the main page, the privacy page, and the status page.
 
 Inside the app, "Run accessibility check on this page" loads the vendored axe-core and reports either "No automatic accessibility issues found" plus a pass count, or a count of issue types and their ids. That button runs on your device.
 
-The Accessibility and privacy tests workflow on commit `e63ea32` (main, 8 December 2026) completed with success: <https://github.com/BowieMoonenTTV/miku-home/actions/runs/48138803993>. A local `npm test` the same day reported 20 unit tests passed, 55 of 55 end-to-end checks passed, and pa11y with 0 errors on three pages. See [[Tests-and-Status|Tests and status]]. The totals inside the GitHub log were not copied here.
-
-The v0.1.0-beta release notes reported, for that older build, html-validate, 4 of 4 unit tests, 19 of 19 end-to-end checks, and 3 of 3 pa11y pages. The current unit file has 20 `test()` calls. Do not treat the older counts as the current totals.
+On 18 December 2026, the Accessibility and privacy tests workflow on main commit `6595121` (pull request 25) finished with success. That run covered the local AI relay. Automated checks cannot prove accessibility. See [[Tests-and-Status|Tests and status]].

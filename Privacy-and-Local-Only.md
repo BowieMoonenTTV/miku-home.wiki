@@ -1,6 +1,6 @@
 ---
 title: Privacy and local only
-last_reviewed: 2026-12-08
+last_reviewed: 2026-12-18
 ---
 
 # Privacy and local only
@@ -20,7 +20,7 @@ Spoken replies use only voices the system marks as on-device (`localService`). A
 The privacy notice and the code store these things in the browser on this device:
 
 - Settings, under the local storage key `miku.prefs`. That object can hold the voice, the speaking speed, whether Miku's voice is on, whether screen reader mode is on, and whether the avatar is on.
-- The Home Assistant token, only if you save one, under `miku.haToken`. It is sent only to the Home Assistant address in `app/js/config.js`.
+- The Home Assistant token, only if you save one, under `miku.haToken`. It is sent only to your Home Assistant, through the Miku Home server relay or, in a direct tailnet build, to the address you enter.
 - The error log, under `miku.crashLog`, at most 50 entries. The log stores the time, a short kind, the error message, and a source location. The code comment says it does not store audio, transcripts, or what you typed. Messages are scrubbed: an email-shaped token becomes `[email]`, and an `http` address becomes `[url]`. Each stored message is cut at 500 characters.
 - Captions, in the page, until you clear them or close the page.
 - The speech model, in the browser cache, after the first download from this origin.
@@ -37,7 +37,9 @@ The in-app support link opens `SUPPORT.md` on GitHub only when you choose it. `S
 
 ## Optional servers you configure
 
-If `haUrl` is set and a token is saved, your text is sent to that Home Assistant. If `ollamaUrl` is set, your text is sent to that Ollama address. The privacy page says those servers are yours. With both addresses empty, as in the published config, those requests are not made.
+If you turn on Home Assistant and save a token, what you say or type is sent to your own Home Assistant. If you turn on the local AI, it is sent to the Ollama model on your CyberPower PC. Both go through the Miku Home server on your home network or Tailscale, which passes on only a short list of requests, stores nothing, and refuses requests from other websites. The privacy page says those servers are yours. With both settings off, as shipped, those requests are not made.
+
+The Android app has no INTERNET permission and the Flatpak has no network, so neither can reach these servers.
 
 If you rebuild the Content Security Policy with your own server addresses (`npm run csp` with `MIKU_CONNECT` set), `docs/vercel.md` says not to deploy that build to the public mirror.
 
@@ -45,16 +47,16 @@ If you rebuild the Content Security Policy with your own server addresses (`npm 
 
 If you open a hosted copy, that host serves the files and may keep its own server logs, such as an IP address and a time, under its own policy. `PRIVACY.md` names GitHub Pages and a preview host. After the first load, the app can work offline. To avoid a host, run it yourself. See [[Building-from-Source|Building from source]].
 
-Checked on 8 December 2026:
+Checked on 18 December 2026:
 
-- GitHub Pages at <https://bowiemoonenttv.github.io/miku-home/> was serving `sw.js` cache `miku-v0.1.0-6`. The response headers that were checked did not include Content-Security-Policy, X-Frame-Options, nosniff, Referrer-Policy, or Permissions-Policy. The HTML file in the repo includes a Content-Security-Policy meta tag. `docs/vercel.md` says GitHub Pages relies on that meta tag.
-- The Vercel mirror's response headers, on the same check, did not include those headers either. Its `sw.js` cache name was `miku-v0.1.0-4`, which is older than `app/sw.js` on main. The changelog says the mirror has to be redeployed to pick up `app/vercel.json`.
+- The staging mirror at <https://miku-home.vercel.app/> served service worker cache `miku-v0.2.0-3`, the same as main, and sent Content-Security-Policy (with `connect-src 'self'` and `frame-ancestors 'none'`), X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, and Cross-Origin-Opener-Policy.
+- GitHub Pages at <https://bowiemoonenttv.github.io/miku-home/> served the same cache `miku-v0.2.0-3`. GitHub Pages cannot send custom headers, so that copy relies on the Content-Security-Policy meta tag in the page, as `docs/vercel.md` says.
 
 The local server and `app/vercel.json` set `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy: microphone=(self), camera=(), geolocation=()`, and `Cross-Origin-Opener-Policy: same-origin`. The Vercel file also sets `X-Frame-Options: DENY` and adds `frame-ancestors 'none'` to the policy. A unit test checks that the Vercel policy matches the meta tag plus `frame-ancestors 'none'`.
 
 ## Android backup
 
-Current Android source turns backup off (`allowBackup=false` and related extraction rules). A Home Assistant token stored in the app is not copied to Google's cloud backup or to a new phone. The v0.1.0-beta APK predates that note in the changelog. Whether that older APK file has backup enabled is Not yet verified from the file itself. The changelog lists the backup change under 0.1.1-beta, and no 0.1.1-beta APK was on the release page when this page was written.
+The Android source turns backup off (`allowBackup=false` and related extraction rules). A Home Assistant token stored in the app is not copied to Google's cloud backup or to a new phone. The v0.2.0-alpha and v0.1.1-beta APKs are built from source with this change. The v0.1.0-beta APK predates it.
 
 ## Children
 

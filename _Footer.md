@@ -1,6 +1,6 @@
 ---
 title: Footer
-last_reviewed: 2026-12-08
+last_reviewed: 2026-12-18
 ---
 
 # Miku Home
@@ -11,4 +11,6 @@ Source: <https://github.com/BowieMoonenTTV/miku-home>
 
 Website: <https://bowiemoonenttv.github.io/miku-home/>
 
-This wiki describes the app. A line that says Not yet verified was not confirmed from the source, the tests, or the release page.
+Staging mirror: <https://miku-home.vercel.app/>
+
+This wiki describes the app. A line that says Not yet verified was not confirmed on a real device or with real assistive technology.

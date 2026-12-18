@@ -1,6 +1,6 @@
 ---
 title: Settings
-last_reviewed: 2026-12-08
+last_reviewed: 2026-12-18
 ---
 
 # Settings
@@ -37,23 +37,27 @@ The figure blinks, waves, tilts its head while listening, glances while thinking
 
 ## Home Assistant
 
-A disclosure labelled "Home Assistant (optional add-on)" says the token is used only when your own Home Assistant address is set in `config.js`, and that the token stays in this browser.
+A disclosure labelled "Home Assistant (optional add-on, off by default)". Nothing is sent to Home Assistant until you tick "Use my Home Assistant".
 
-The field is "Home Assistant long-lived access token". The button is "Save token on this device". Saving says "Home Assistant token saved on this device only." An empty save removes the token and says "Home Assistant token removed."
+"How Miku reaches Home Assistant" has two choices: "Through the Miku Home server on this computer or home network (recommended)", and "Directly at the address below". Direct only works in a copy of Miku Home built to allow that address, for your own tailnet.
 
-The published `app/js/config.js` has an empty `haUrl`, so the token alone does not connect. To connect, set `haUrl` to your HTTPS Home Assistant address, add that origin when you rebuild the Content Security Policy, and save the token in the app. `docs/addons/home-assistant.md` describes those steps. The button label in that doc ("Save on this device") does not match the button in the page ("Save token on this device"). The page is the one to follow.
+The token field is "Home Assistant long-lived access token", with a "Show token" checkbox. The buttons are "Save Home Assistant settings", "Test connection", and "Forget token". The token is saved only in this browser, under `miku.haToken`.
 
-The app then calls Home Assistant `conversation/process` with your text. A successful empty answer becomes "Home Assistant had no answer." A real Home Assistant session is Not yet verified. The tests do not start one.
+"Where Miku's voice plays when Home Assistant is on" offers this device's voice, Home Assistant's voice (Piper), or a speaker in your home (Cast or Google Home), with "Find speakers" and "Say hi on the speaker".
 
-## Ollama
+See [[Local-AI-and-Home-Assistant|Local AI and Home Assistant]]. Tested automatically against a mock Home Assistant. A real Home Assistant and a real Cast speaker are Not yet verified.
 
-There is no Ollama control in the Settings section. The address is `ollamaUrl` in `app/js/config.js`. The published value is empty. When it is set, the mode line includes "Ollama brain", and text is posted to `/api/generate` on that address. The default model string in config is `llama3.2:3b`.
+## Local AI on the CyberPower PC
 
-`docs/addons/llm.md` says llama.cpp can be used through an Ollama-compatible proxy, and that native llama.cpp support is a roadmap item. There is no separate llama.cpp client in `app/js`.
+A disclosure labelled "Local AI on the CyberPower PC (optional, off by default)". Tick "Use the local AI on my CyberPower PC" to turn it on. The model name field is "Local AI model name" (usually `llama3.2:3b`). The buttons are "Save local AI model" and "Check the CyberPower PC". A status line under them starts as "Local AI: off." and then says whether the CyberPower PC is being checked, waiting, awake, asleep, or not set up.
+
+It works only through the Miku Home server on your home network or Tailscale, started with `MIKU_OLLAMA_URL`. If the CyberPower PC is asleep, slow, or not set up, Miku says so and answers on this device. See [[Local-AI-and-Home-Assistant|Local AI and Home Assistant]].
+
+The older direct setting, `ollamaUrl` in `app/js/config.js`, is empty in the published file and only works in a build whose security policy allows that address.
 
 ## Piper and Whisper
 
-There is no Piper or Whisper control in the app. `docs/addons/speech-servers.md` says to run them as Wyoming services inside your Home Assistant Assist pipeline, so Miku would reach them only through the Home Assistant path above. A browser-side Piper voice is described there as a roadmap item. Not yet verified.
+Piper is used through Home Assistant, as described above. There is no Whisper control in the app yet. faster-whisper speech recognition on the CyberPower PC is planned for v0.3 and is not built yet.
 
 ## Error log
 

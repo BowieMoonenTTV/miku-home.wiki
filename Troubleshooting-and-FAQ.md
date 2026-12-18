@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting and FAQ
-last_reviewed: 2026-12-08
+last_reviewed: 2026-12-18
 ---
 
 # Troubleshooting and FAQ
@@ -25,7 +25,9 @@ The mode line says "Spoken replies: off, no on-device voice found, captions only
 
 Check "Speak replies aloud with Miku's voice". If "Let my screen reader read replies" is on, Miku's voice is off on purpose.
 
-The v0.1.0-beta Android APK does not speak replies. Current source does, through Android text-to-speech. No v0.1.1-beta APK was published when this page was written. Behaviour of that unpublished APK is Not yet verified.
+The v0.1.0-beta Android APK does not speak replies. The v0.1.1-beta and v0.2.0-alpha APKs and current source speak through Android text-to-speech. Speech on a real phone is Not yet verified.
+
+If "Let my screen reader read replies" is on, or you answered Yes to the first-run question, Miku's voice is off on purpose.
 
 ## I hear the reply twice
 
@@ -43,11 +45,11 @@ See the table on [[Getting-Started|Getting started]]. In standalone mode the hel
 
 ## Windows or macOS blocks the installer
 
-That matches the unsigned builds. Use the steps on [[Download-and-Install|Download and install]]. Install only from the release page. For v0.1.0-beta, compare the file with `SHA256SUMS`. A `SHA256SUMS` file on v0.1.1-beta was Not yet verified at the time of writing, because it was not attached yet.
+That matches the unsigned builds. Use the steps on [[Download-and-Install|Download and install]]. Install only from the release page, and compare the file with `SHA256SUMS` on the same release. The newest release, v0.2.0-alpha, includes `SHA256SUMS`.
 
 ## The Flatpak window shows a sandbox error
 
-The changelog says an older Flatpak showed "This call is not available inside the sandbox" instead of the app. Current source sets WebKit to use no proxy. Whether the file on the v0.1.0-beta release still shows the error is Not yet verified. No v0.1.1-beta Flatpak was on the release page.
+The changelog says an older Flatpak showed "This call is not available inside the sandbox" instead of the app. Current source sets WebKit to use no proxy. The fix is in the v0.1.1-beta and v0.2.0-alpha Flatpaks. Use the newest one. Whether the file on the v0.1.0-beta release still shows the error is Not yet verified.
 
 ## The avatar is missing
 
@@ -59,7 +61,15 @@ Open "Error log (stays on this device)". Use "Copy error log" or "Save error log
 
 ## The public site and the mirror disagree
 
-On 8 December 2026, GitHub Pages was serving service worker `miku-v0.1.0-6`. The Vercel mirror was serving `miku-v0.1.0-4`, and its response did not include the security headers from `app/vercel.json`. Use the GitHub Pages address, or run the app yourself, if you need the copy that matches main. See [[Privacy-and-Local-Only|Privacy and local only]].
+On 18 December 2026, both GitHub Pages and the Vercel staging mirror served service worker `miku-v0.2.0-3`, the same as main, and the mirror sent its security headers. If an installed copy looks old, close it and open it again while online so it can pick up the new cache. See [[Privacy-and-Local-Only|Privacy and local only]].
+
+## Home Assistant or the local AI does not connect
+
+Both are off by default and need your own Miku Home server on your home network or Tailscale. The public website, the staging mirror, the Android app, and the Flatpak cannot reach them. If the local AI status says the CyberPower PC is asleep or not set up, Miku answers on this device instead. See [[Local-AI-and-Home-Assistant|Local AI and Home Assistant]].
+
+## The app asks "Do you use a screen reader?" every time
+
+That happens if you chose "Decide later" or pressed Escape, because nothing is saved. Choose Yes or No to save an answer. You can change it later in Settings.
 
 ## Where do I report a problem?
 

@@ -1,6 +1,6 @@
 ---
 title: License
-last_reviewed: 2026-12-08
+last_reviewed: 2026-12-18
 ---
 
 # License
@@ -22,7 +22,6 @@ The MIT License lets people use, copy, modify, merge, publish, distribute, subli
 | three.js | 0.186.1 | MIT |
 | @pixiv/three-vrm | 3.5.5 | MIT |
 | TalkingHead, lipsync-en.mjs only | commit 46b32ee | MIT |
-| home-assistant-js-websocket | 9.7.1 | Apache-2.0 |
 | axe-core | 4.14.0 | MPL-2.0 |
 | vosk-browser | 0.0.8 | Apache-2.0 |
 | vosk-model-small-en-us-0.15 | 0.15 | Apache-2.0 |

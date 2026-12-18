@@ -1,6 +1,6 @@
 ---
 title: Building from source
-last_reviewed: 2026-12-08
+last_reviewed: 2026-12-18
 ---
 
 # Building from source
@@ -30,7 +30,7 @@ To allow your own Home Assistant or Ollama origin, `docs/addons/README.md` shows
 MIKU_CONNECT="https://ha.<your-tailnet>.ts.net https://ollama.<your-tailnet>.ts.net" node scripts/csp.mjs
 ```
 
-The command rewrites the Content Security Policy. `docs/vercel.md` says not to deploy a build that contains your own addresses to the public mirror.
+The command rewrites the Content Security Policy. The recommended way needs no policy change: start the server with `MIKU_HA_URL` or `MIKU_OLLAMA_URL`, as described on [[Local-AI-and-Home-Assistant|Local AI and Home Assistant]]. `docs/vercel.md` says not to deploy a build that contains your own addresses to the public mirror.
 
 ## Android
 
@@ -43,7 +43,7 @@ npm run android:init
 cd android && ./gradlew assembleRelease
 ```
 
-`android:init` is for the first time. It generates `android/`, which is not committed. Later syncs use `npm run android:sync` from `mobile/`. The version name comes from `mobile/package.json` (`0.1.1-beta`). The version code is computed. For `0.1.1-beta` the formula in `mobile/version-code.mjs` and the changelog both give 10130. The unit test checks the formula, including `versionCode("0.1.0-beta") === 10030`. The first published APK used version code 100 under an older formula.
+`android:init` is for the first time. It generates `android/`, which is not committed. Later syncs use `npm run android:sync` from `mobile/`. The version name comes from `mobile/package.json` (`0.2.0-alpha`). The version code is computed. For `0.2.0-alpha` the formula gives 20010, and for `0.1.1-beta` the formula in `mobile/version-code.mjs` and the changelog both give 10130. The unit test checks the formula, including `versionCode("0.1.0-beta") === 10030`. The first published APK used version code 100 under an older formula.
 
 The APK is signed only when the Android signing secrets exist. Otherwise CI uploads an unsigned APK and the workflow says that file is not installable. See `docs/signing.md` for the secret names. Do not commit a keystore.
 
@@ -51,7 +51,7 @@ The app bundles the web files and the speech model. It requests the microphone a
 
 ## Desktop (Windows, macOS, Linux)
 
-From `desktop/README.md`. The wrapper is Tauri 2. The product name is Miku Home. The version in `desktop/src-tauri/tauri.conf.json` is `0.1.1-beta`. The app id is `io.github.bowiemoonenttv.miku-home`.
+From `desktop/README.md`. The wrapper is Tauri 2. The product name is Miku Home. The version in `desktop/src-tauri/tauri.conf.json` is `0.2.0-alpha`. The app id is `io.github.bowiemoonenttv.miku-home`.
 
 ```bash
 cd desktop

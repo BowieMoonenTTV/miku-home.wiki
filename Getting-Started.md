@@ -1,6 +1,6 @@
 ---
 title: Getting started
-last_reviewed: 2026-12-08
+last_reviewed: 2026-12-18
 ---
 
 # Getting started
@@ -10,8 +10,15 @@ This page describes the first run of the app in `app/index.html` and `app/js/app
 ## First run
 
 1. Open Miku Home.
-2. The status line starts as "Mode: starting…".
-3. When startup finishes, that line names the mode, whether a spoken reply voice was found, and whether listening is available.
+2. On the first visit, if you have not saved a screen reader choice, a dialog asks "Do you use a screen reader?". It has three buttons: "Yes, I use a screen reader", "No, I don't use a screen reader", and "Decide later". Yes turns on "Let my screen reader read replies", so only your screen reader speaks replies, and braille still gets every reply. No keeps Miku's voice on. "Decide later", or Escape, saves nothing, and the question is asked again next launch. You can change the answer later in Settings.
+3. A page address ending in `?screenreader=1`, for a bookmark or shortcut, starts with the screen reader setting on and skips the question, unless you have already saved a choice. The address never saves anything.
+
+The first-run question is tested automatically. It is Not yet verified with real Orca or braille.
+
+After that:
+
+1. The status line starts as "Mode: starting…".
+2. When startup finishes, that line names the mode, whether a spoken reply voice was found, and whether listening is available.
 
 With the published `app/js/config.js`, Home Assistant and Ollama addresses are empty. The mode line then starts with "Mode: Standalone."
 
@@ -52,7 +59,7 @@ These replies come from `app/js/replies.js`. The tests cover the greeting, an em
 | A message containing "thank" | You're welcome. |
 | Anything else | You said:, then your text, then: I'm in standalone mode, so I can only do simple things for now. |
 
-If a Home Assistant URL and a saved token are both set, the app sends the text to Home Assistant's conversation API instead. If only an Ollama URL is set, the app sends the text to that server's `/api/generate` endpoint. Those paths are Not yet verified against a real Home Assistant or Ollama server. The test suite does not run them.
+If you turn on Home Assistant in Settings, what you say or type goes to your own Home Assistant Assist instead. If Home Assistant is off and you turn on "Local AI on the CyberPower PC", Miku asks the local AI model on the CyberPower PC. If the CyberPower PC is asleep, slow, or not set up, Miku says so once and answers on this device. Typing always works. Both are off by default. See [[Local-AI-and-Home-Assistant|Local AI and Home Assistant]]. These paths passed automated tests against mock servers. They are Not yet verified against a real Home Assistant or the real CyberPower PC.
 
 ## Captions, repeat, and stop
 
